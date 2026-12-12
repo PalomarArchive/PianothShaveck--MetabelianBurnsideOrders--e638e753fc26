@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint for the mathematical results."
+title: "MetabelianBurnsideOrders"
+type: software
+authors:
+  - family-names: Pessolano
+    given-names: Aldo Roberto
+    orcid: "https://orcid.org/0009-0005-6539-2249"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Orders and derived subgroups of four free metabelian Burnside groups"
+  authors:
+    - family-names: Pessolano
+      given-names: Aldo Roberto
+      orcid: "https://orcid.org/0009-0005-6539-2249"
+  doi: "10.5281/zenodo.25133198"
+  year: 2026
+  notes: "Preprint with computational supplement, Zenodo."

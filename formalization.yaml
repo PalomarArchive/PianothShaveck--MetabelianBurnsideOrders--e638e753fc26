@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: "Orders and derived subgroups of four free metabelian Burnside groups"
+  description: "Exact orders and abelian invariants of the derived groups at exponents 16, 25, 27 and 32. Substantive Lean development with finite matrix certificates."
+  authors:
+    - "Aldo Roberto Pessolano"
+  responsible_maintainers:
+    - "Aldo Roberto Pessolano"
+  license: "Apache-2.0"
+sources:
+  - title: "The orders of solvable Burnside groups"
+    authors: [Will Chen]
+    id: "https://mathoverflow.net/questions/485088"
+    type: "web post"
+    relationship: "background"
+    note: "The question motivates these four metabelian cases. The post does not give the matrix certificates."
+    author_endorsement: "not-contacted"
+  - title: "Orders and derived subgroups of four free metabelian Burnside groups"
+    id: "https://doi.org/10.5281/zenodo.25133198"
+    authors: ["Aldo Roberto Pessolano"]
+    location: "Theorem 1 and Sections 2–5, Appendix A"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "The proofs and manuscript were developed together. The presentation uses the four exact orders and additive equivalences, including unit factors in the formal products. No historical priority is asserted."
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20F50", "20F16", "20-08"]
+status:
+  scope: "Theorem 1, all four groups. The four placeholders occur solely in the independent Challenge. Solution and all its proof dependencies contain zero holes."
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Burnside.result16
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Burnside.result25
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Burnside.result27
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Burnside.result32
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex"
+      tool_setup: "Lean, Mathlib, Python and C++ certificate generation, kernel reduction"
+      prompting_notes: "Research directed by Aldo Roberto Pessolano. The model developed the mathematical argument, the formal proofs, and the manuscript."
+  notes: "Additional independent computational checks via ChatGPT were reported by the project owner. They are outside the proof dependencies."
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "The agent checked the statement types against the paper. ChatGPT and Gemini 4 Neon reviewed the manuscript. These are not independent human reviews of the formalization."
+fidelity:
+  divergences: "Four rank-two metabelian cases of the broader question. Unit factors are retained in the dependent products."
+
