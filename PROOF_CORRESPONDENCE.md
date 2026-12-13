@@ -20,6 +20,25 @@ The first left endpoint is zero. Successive differences give, respectively, the 
 
 Theorem 1 suppresses only singleton factors. The sums of the valuations are 366, 522, 882 and 2007. For a valuation sum s at the prime p, the order of the derived subgroup is p^s. Multiplying that order by n² gives 2^374, 5^526, 3^888 and 2^2017. Lean proves the products by evaluating `count` via `count_eq` and `derived_order`. It proves the actual isomorphisms to dependent products. Regrouping the consecutive equal moduli and suppressing trivial factors are mathematical notation in print. There is no separate Lean theorem with nested binary products.
 
+## Origin of the identification proof
+
+**General recurrence.** Will Chen posed [MathOverflow question 485088](https://mathoverflow.net/questions/485088). The comment in [Factors.lean](Factors.lean#L5) refers to Aldo Roberto Pessolano's earlier Lean solution under the account PianothShaveck. The [signed Left to Solve submission](https://lefttosolve.com/api/submissions/2abb2493d9a6d6731a058444) of 12 December 2026 records GPT-6.3 Astra as the model and identifies the two original files by content.
+
+| Receipt | Original file | Git blob |
+|---|---|---|
+| 87158 | `proofs/mo-485088.lean` | `bc6b6c898977e641e0ac92f5cb0fae1aa64f7d10` |
+| 87159 | `statements/mo-485088.lean` | `97cc32b3fc64b25f39024fed1fb04fbecde46d4a` |
+
+The statement defines the walks and relations. The proof of `OMA.solution` gives finiteness, existence of a normalized section and an order recurrence from the preceding marked quotient. It supplies no numerical certificates. In the proof file, `exactIndex` (lines 341–355) identifies the subgroup of relations with the kernel of the surjective Schreier labeling. It takes cardinalities of the resulting quotient equivalence.
+
+**First complete case, exponent 16.** The standalone Lean 4.33.1 development combined those definitions and the proof in `General.lean`. Selected private lemmas from that file were copied into the `FactorBridge` namespace. The original proof's lines 12–21, 57–340 and 343–351 occur verbatim in the 4.33.1 `Factors.lean`. They include the path calculus, compression of power relations, the labeling and its kernel argument. In place of the cardinality step, [FactorBridge.iso](Factors.lean#L301-L313) retains the additive equivalence between the edge quotient and the abelianization of the normal subgroup K. Compare [exactIndex](General.lean#L408-L422) in the port.
+
+The rank-two torus reduction and the matrix checks supply the numerical input. [Cert.order_16](Order.lean#L141) computes the order. [Cert.factors16](Factors.lean#L334) combines the equivalence with the bijective map from the certified cyclic product. [Cert.derived_bridge and Cert.commutator_structure](Result.lean) identify the resulting group with the commutator subgroup of the metabelian quotient.
+
+**Extensions and port.** The [Zenodo supplement](https://doi.org/10.5281/zenodo.25133198) preserves the initial 4.33.1 files `lean/General.lean`, `lean/Order.lean`, `lean/Factors.lean` and `lean/Result.lean` byte for byte. Its `spec.py` specializes the order and product arguments for [25](Result25.lean), [27](Result27.lean) and [32](Result32.lean). Each case has its own packed data and kernel checks. All three use `FactorBridge.iso` and `Cert.derived_bridge` directly.
+
+The same supplement contains the modular 4.36.0 port under `port436/`. This repository's [initial commit](https://github.com/PianothShaveck/MetabelianBurnsideOrders/tree/4f17cf2de40a43f5a0c61960f8259e364013ccb1) contains that port's proof sources. The port exposes the formerly private lemmas, updates Mathlib names and retains the order step as [OMA.stepOrder](General.lean#L430-L435). It omits the separate general finiteness induction and section-existence argument. [Binary.metabelian](Torus.lean#L102-L105) supplies an explicit section for the step used in all four cases.
+
 ## Structural steps
 
 The LaTeX labels are stable even if section or equation numbering changes. In the first rows, unqualified names belong to OMA.S_mo_485088. 
@@ -75,4 +94,4 @@ For 16 the checks are in [Tests](Tests.lean) and [TestsL](TestsL.lean). Otherwis
 
 ## Comparator
 
-[Challenge](Challenge.lean) and [Solution](Solution.lean) state identical targets in separate modules. The comparison configuration names all four. The proof module imports no challenge or external witness generator. The term Subgroup.derivedSeries (Free n) 2 gives the second derived subgroup. The index recurrence used here is OMA.stepOrder, independently of the more general finiteness induction in the reference project.
+[Challenge](Challenge.lean) and [Solution](Solution.lean) state identical targets in separate modules. The comparison configuration names all four. The proof module imports no challenge or external witness generator. The term Subgroup.derivedSeries (Free n) 2 gives the second derived subgroup. The order calculation uses OMA.stepOrder as described above.

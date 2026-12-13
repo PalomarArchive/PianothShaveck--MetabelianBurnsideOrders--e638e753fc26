@@ -13,7 +13,7 @@ sources:
     id: "https://mathoverflow.net/questions/485088"
     type: "web post"
     relationship: "background"
-    note: "The question motivates these four metabelian cases. The post does not give the matrix certificates."
+    note: "Will Chen posed the question. YCor's comment on the metabelian case is cited in General.lean. The Lean proof credited there to PianothShaveck is the author's own earlier work on this question."
     author_endorsement: "not-contacted"
   - title: "Orders and derived subgroups of four free metabelian Burnside groups"
     id: "https://doi.org/10.5281/zenodo.25133198"
@@ -22,6 +22,28 @@ sources:
     type: "preprint"
     relationship: "formalizes"
     note: "The proofs and manuscript were developed together. The presentation uses the four exact orders and additive equivalences, including unit factors in the formal products. No historical priority is asserted."
+related_formalizations:
+  - id: "https://lefttosolve.com/api/submissions/2abb2493d9a6d6731a058444"
+    relationship: builds-on
+    note: >-
+      Aldo Roberto Pessolano (PianothShaveck), Left to Solve mo-485088,
+      12 December 2026. Proof receipt 87158, Git blob
+      bc6b6c898977e641e0ac92f5cb0fae1aa64f7d10, and statement receipt
+      87159, Git blob 97cc32b3fc64b25f39024fed1fb04fbecde46d4a.
+      This earlier stage of the same project proved a general order recurrence.
+      General.lean adapts that proof. Factors.lean reuses its Schreier labeling
+      and the kernel equality in exactIndex to retain an additive equivalence
+      in FactorBridge.iso. The rank-two reduction, numerical certificates
+      and cyclic decompositions for all four exponents came later.
+  - id: "https://doi.org/10.5281/zenodo.25133198"
+    relationship: adapts
+    note: >-
+      The lean/ directory of the author's Zenodo supplement is the Lean 4.33.1
+      reference development. It preserves the first complete exponent-16
+      proof and adds the cases 25, 27 and 32. This repository is its Lean
+      4.36.0 port, also archived under port436/ in the same deposit.
+      These are versions of one development. PROOF_CORRESPONDENCE.md
+      traces the reused code and the changes to the recurrence.
 classification:
   arxiv: [math.GR]
   msc2020: ["20F50", "20F16", "20-08"]
@@ -61,8 +83,8 @@ automation:
       models: ["GPT-6.3 Astra"]
       framework: "Codex"
       tool_setup: "Lean, Mathlib, Python and C++ certificate generation, kernel reduction"
-      prompting_notes: "Research directed by Aldo Roberto Pessolano. The model developed the mathematical argument, the formal proofs, and the manuscript."
-  notes: "Additional independent computational checks via ChatGPT were reported by the project owner. They are outside the proof dependencies."
+      prompting_notes: "Under Aldo Roberto Pessolano's direction, GPT-6.3 Astra developed the original Left to Solve recurrence and performed most of the subsequent research, proof and certificate development, Lean formalization, porting and manuscript preparation."
+  notes: "ChatGPT reran the C++ eliminations and independently implemented and ran a Python/NumPy verifier. These checks are outside the Lean proofs."
 review:
   status: "agent-reviewed"
   reviewers: []
